@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="post" class="space-y-6">
+  {{ form.non_field_errors }}
+  {% csrf_token %}
+  <h2 class="text-3xl font-bold">Editar Producto</h2>
+  
+  <div class="space-y-2 text-xl">
+    <label for="{{ form.nombre.id_for_label }}">Nombre del Producto</label>
+    {{ form.nombre }}
+    {{ form.nombre.errors }}
+  </div>
+
+  <div class="space-y-2 text-xl">
+    <label for="{{ form.descripcion.id_for_label }}">Descripción</label>
+    {{ form.descripcion }}
+    {{ form.descripcion.errors }}
+  </div>
+
+  <div class="space-y-2 text-xl">
+    <label for="{{ form.precio.id_for_label }}">Precio</label>
+    {{ form.precio }}
+    {{ form.precio.errors }}
+  </div>
+
+  <div class="space-y-2 text-xl">
+    <label for="{{ form.stock.id_for_label }}">Stock</label>
+    {{ form.stock }}
+    {{ form.stock.errors }}
+  </div>
+
+  <div class="space-y-2 text-xl">
+    <label for="{{ form.categoria.id_for_label }}">Categoría</label>
+    {{ form.categoria }}
+    {{ form.categoria.errors }}
+  </div>
+
+  <div class="space-y-2 text-xl">
+    <label for="{{ form.etiquetas.id_for_label }}">Etiquetas</label>
+    {{ form.etiquetas }}
+    <p class="text-sm text-gray-500">{{ form.etiquetas.help_text }}</p>
+    {{ form.etiquetas.errors }}
+  </div>
+
+  <div class="flex justify-end space-x-4 pt-4">
+    <a href="{% url 'lista_productos' %}" class="px-6 py-2 border-2 border-black rounded-sm text-xl bg-gray-200 hover:bg-gray-300 color-toggle-button">Cancelar</a>
+    <button type="submit" class="px-6 py-2 border-2 border-black rounded-sm text-xl bg-white hover:bg-gray-100 color-toggle-button">Guardar</button>
+  </div>
+</form>
+{% endblock %}

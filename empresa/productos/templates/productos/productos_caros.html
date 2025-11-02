@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+  <h1 class="text-3xl font-bold mb-6">Productos Caros (Precio > $500)</h1>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-2 border-black border-collapse text-xl">
+      <thead class="border-b-2 border-black">
+        <tr>
+          <th class="p-3 border-r-2 border-black">Nombre</th>
+          <th class="p-3 border-r-2 border-black">Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for producto in productos %}
+        <tr class="border-b-2 border-black last:border-b-0">
+          <td class="p-3 border-r-2 border-black">{{ producto.nombre }}</td>
+          <td class="p-3 border-r-2 border-black">${{ producto.precio }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="2" class="p-3 text-center">No hay productos caros.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe CRUD App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body class="bg-stone-50">
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+      <div class="border-2 border-black rounded-sm">
+        <header class="flex justify-between items-center p-4 border-b-2 border-black text-2xl">
+          <nav class="flex space-x-4">
+            <span class="font-bold">MENÚ</span>
+            <a href="{% url 'index' %}" class="hover:underline">Index</a>
+            <a href="{% url 'lista_productos' %}" class="hover:underline">Productos</a>
+            <a href="{% url 'lista_categorias' %}" class="hover:underline">Categorías</a>
+            <a href="{% url 'lista_etiquetas' %}" class="hover:underline">Etiquetas</a>
+          </nav>
+          <span class="text-gray-600">{{ view.get_template_names.0 }}</span>
+        </header>
+        <main class="p-4 md:p-8">
+          {% block content %}{% endblock %}
+        </main>
+      </div>
+    </div>
+    <footer class="flex flex-col items-center p-4 mt-8 space-y-4">
+        <button id="toggle-colors" class="px-6 py-2 border-2 border-black rounded-sm text-xl bg-white hover:bg-gray-100 color-toggle-button">Alternar Colores</button>
+        <img src="{% static 'img/Snoop_Dog.png' %}" alt="Snoop Dog" class="h-16 w-auto">
+    </footer>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

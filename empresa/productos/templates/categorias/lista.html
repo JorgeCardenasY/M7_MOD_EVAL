@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+    <div class="flex justify-end mb-6">
+        <a href="{% url 'crear_categoria' %}" class="px-6 py-2 border-2 border-black rounded-sm text-xl bg-white hover:bg-gray-100 transition-transform transform active:scale-95 color-toggle-button">Crear Categoría</a>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-2 border-black border-collapse text-xl">
+            <thead class="border-b-2 border-black">
+                <tr>
+                    <th class="p-3 border-r-2 border-black">Nombre de Categoría</th>
+                    <th class="p-3">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in categories %}
+                <tr class="border-b-2 border-black last:border-b-0">
+                    <td class="p-3 border-r-2 border-black">{{ category.nombre }}</td>
+                    <td class="p-3">
+                        <div class="flex space-x-2">
+                        <a href="{% url 'editar_categoria' category.pk %}" class="px-6 py-2 border-2 text-center border-black rounded-sm text-xl bg-white hover:bg-gray-100 transition-transform transform active:scale-95 color-toggle-button">Editar</a>
+                        <a href="{% url 'eliminar_categoria' category.pk %}" class="px-6 py-2 border-2 text-center border-black rounded-sm text-xl bg-red-500 text-white hover:bg-red-600 transition-transform transform active:scale-95 color-toggle-button">Eliminar</a>
+                    </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" class="p-3 text-center">No hay categorías.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+    <a href="{% url 'lista_productos' %}" class="inline-block mb-8 px-6 py-2 border-2 border-black rounded-sm text-xl bg-white hover:bg-gray-100 transition-transform transform active:scale-95 color-toggle-button">Volver a la lista</a>
+    <div class="space-y-4 text-2xl border-2 border-black p-6">
+        <h1 class="text-4xl font-bold pb-4 border-b-2 border-black">{{ producto.nombre }}</h1>
+        <p><strong>Descripción:</strong> {{ producto.descripcion }}</p>
+        <p><strong>Categoría:</strong> {{ producto.categoria.nombre }}</p>
+        <p><strong>Precio:</strong> ${{ producto.precio }}</p>
+        <p><strong>Stock:</strong> {{ producto.stock }} unidades</p>
+        <p><strong>Etiquetas:</strong> {% for etiqueta in producto.etiquetas.all %}{{ etiqueta.nombre }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="post" class="space-y-6">
+    {% csrf_token %}
+    <h2 class="text-3xl font-bold">{% if object %}Editar Etiqueta{% else %}Crear Etiqueta{% endif %}</h2>
+    <div class="space-y-2 text-xl">
+        <label for="{{ form.nombre.id_for_label }}">Nombre</label>
+        {{ form.nombre }}
+    </div>
+    <div class="flex justify-end space-x-4 pt-4">
+        <a href="{% url 'lista_etiquetas' %}" class="px-6 py-2 border-2 border-black rounded-sm text-xl bg-gray-200 hover:bg-gray-300 color-toggle-button">Cancelar</a>
+        <button type="submit" class="px-6 py-2 border-2 border-black rounded-sm text-xl bg-white hover:bg-gray-100 color-toggle-button">Guardar</button>
+    </div>
+</form>
+{% endblock %}

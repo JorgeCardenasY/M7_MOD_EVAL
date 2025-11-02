@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+    <div class="flex justify-end mb-6">
+        <a href="{% url 'crear_etiqueta' %}" class="px-6 py-2 border-2 border-black rounded-sm text-xl bg-white hover:bg-gray-100 transition-transform transform active:scale-95 color-toggle-button">Crear Etiqueta</a>
+    </div>
+    <div class="space-y-3 text-2xl">
+        {% for tag in tags %}
+            <div class="flex justify-between items-center">
+                {{ tag.nombre }}
+                <div class="flex space-x-2">
+                    <a href="{% url 'editar_etiqueta' tag.pk %}" class="px-4 py-1 border-2 text-center border-black rounded-sm text-lg bg-white hover:bg-gray-100 transition-transform transform active:scale-95 color-toggle-button">Editar</a>
+                    <a href="{% url 'eliminar_etiqueta' tag.pk %}" class="px-4 py-1 border-2 text-center border-black rounded-sm text-lg bg-red-500 text-white hover:bg-red-600 transition-transform transform active:scale-95 color-toggle-button">Eliminar</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No hay etiquetas.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
